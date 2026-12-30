@@ -1,0 +1,393 @@
+
+/* ========================================
+   01. DESIGN TOKENS
+   Central source of truth for our design.
+   Change these values to redesign the page.
+======================================== */
+
+:root {
+    --bg: #eeece5;
+    --surface: #ffffff;
+    --accent: #f4ed9a;
+    --accent-hover: #f6a740;
+    --text: #111111;
+    --muted: #666666;
+    --border: #111111;
+    --divider: #c4c1c1;
+
+    --radius-card: 12px;
+    --radius-btn: 8px;
+    --shadow: 6px 6px 0 #001111;
+
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 40px;
+}
+
+
+/* ========================================
+   02. GLOBAL RESET
+   Padding and borders are included
+   in the declared width and height.
+======================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   03. PAGE LAYOUT
+   Body arranges the header and pricing
+   section vertically using Flexbox.
+======================================== */
+
+body {
+    display: flex;
+    flex-direction: column;
+
+    /* Vertical alignment */
+    justify-content: center;
+
+    /* Horizontal alignment */
+    align-items: center;
+
+    /* Space between header and pricing */
+    gap: var(--space-xl);
+
+    min-height: 100vh;
+    margin: 0;
+    padding: var(--space-lg);
+
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+
+/* ========================================
+   04. HEADER
+   Nested Flexbox controls the logo,
+   brand name, headline and description.
+======================================== */
+
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    /* Center the actual text */
+    text-align: center;
+
+    /* Consistent spacing between children */
+    gap: var(--space-md);
+
+    width: 100%;
+    max-width: 900px;
+}
+
+
+/* Brand logo
+   Scoped to header so other images
+   on the website are not affected. */
+
+header img {
+    display: block;
+    width: 80px;
+    height: 80px;
+
+    /* Preserve original image proportions */
+    object-fit: contain;
+}
+
+
+/* Brand name */
+
+header h3 {
+    margin: 0;
+    font-size: 18px;
+    letter-spacing: 8px;
+    font-weight: 700;
+}
+
+
+/* Main headline
+   clamp(minimum, preferred, maximum)
+   allows responsive font sizing. */
+
+header h2 {
+    margin: 0;
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+
+/* Header description */
+
+header p {
+    margin: 0;
+    font-size: clamp(16px, 2.5vw, 20px);
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+
+/* ========================================
+   05. PRICING CONTAINER
+   Responsible for arranging the cards.
+======================================== */
+
+.pricing {
+    display: flex;
+
+    /* Allow cards to move to another row */
+    flex-wrap: wrap;
+
+    /* Equal card heights within each row */
+    align-items: stretch;
+
+    gap: var(--space-md);
+    width: 100%;
+    max-width: 900px;
+}
+
+
+/* ========================================
+   06. BASE PRICING CARD
+   Every pricing card shares these rules.
+======================================== */
+
+.plan {
+    display: flex;
+    flex-direction: column;
+
+    /* Grow: 1, Shrink: 1, Basis: 220px */
+    flex: 1 1 220px;
+
+    /* Allow shrinking below intrinsic size */
+    min-width: 0;
+    min-height: 320px;
+
+    /* Align content from the top */
+    justify-content: flex-start;
+
+    /* Children align to the left */
+    align-items: flex-start;
+
+    padding: 20px;
+
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow);
+}
+
+
+/* ========================================
+   07. FEATURED CARD
+   Override ONLY what makes it different.
+   Everything else comes from .plan.
+======================================== */
+
+.plan.featured {
+    background-color: var(--accent);
+}
+
+
+/* ========================================
+   08. CARD TYPOGRAPHY
+   Control browser default margins.
+======================================== */
+
+.plan h2 {
+    margin: 0 0 var(--space-sm);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+
+/* Plan description */
+
+.plan p {
+    margin: 0 0 var(--space-md);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+
+/* Price is the dominant information */
+
+.price {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+
+/* Billing period is secondary information */
+
+.price span {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--muted);
+}
+
+
+/* ========================================
+   09. DIVIDER
+   Remove default browser borders.
+   Draw only one horizontal line.
+======================================== */
+
+.plan hr {
+    width: 100%;
+    border: 0;
+    border-top: 1px solid var(--divider);
+    margin: var(--space-md) 0;
+}
+
+
+/* ========================================
+   10. FEATURE LIST
+   Reduce default browser indentation.
+======================================== */
+
+.features {
+    padding-left: 18px;
+    margin: 0 0 var(--space-lg);
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   11. REUSABLE BUTTON
+   Shared by all three pricing cards.
+======================================== */
+
+.btn {
+    /* Consume remaining vertical space,
+       pushing the button to the bottom. */
+    margin-top: auto;
+
+    width: 100%;
+    padding: 15px;
+
+    background-color: var(--surface);
+    color: var(--text);
+
+    border: 2px solid var(--border);
+    border-radius: var(--radius-btn);
+
+    font-family: inherit;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    /* Animate only the changing properties */
+    transition:
+        background-color 150ms ease,
+        color 150ms ease,
+        transform 150ms ease;
+}
+
+
+/* ========================================
+   12. DARK BUTTON VARIANT
+   Override only background and text colour.
+======================================== */
+
+.btn-dark {
+    background-color: var(--text);
+    color: var(--surface);
+}
+
+
+/* ========================================
+   13. INTERACTION STATES
+======================================== */
+
+/* Standard button hover */
+
+.btn:hover {
+    background-color: var(--text);
+    color: var(--surface);
+}
+
+
+/* Featured button hover */
+
+.btn-dark:hover {
+    background-color: var(--accent-hover);
+    color: var(--text);
+}
+
+
+/* Physical feedback when clicked */
+
+.btn:active {
+    transform: translateY(2px);
+}
+
+
+/* Visible focus for keyboard users */
+
+.btn:focus-visible {
+    outline: 2px solid var(--border);
+    outline-offset: 4px;
+}
+
+
+/* ========================================
+   14. MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        /* Start from the top on mobile */
+        justify-content: flex-start;
+        gap: 32px;
+    }
+
+    header img {
+        width: 64px;
+        height: 64px;
+    }
+
+    .pricing {
+        flex-direction: column;
+    }
+
+    .plan {
+        /* Basis now refers to height,
+           because the parent is a column.
+           Reset flexible sizing. */
+        flex: none;
+        width: 100%;
+    }
+}
+
+
+/* ========================================
+   15. ACCESSIBILITY
+   Respect users who prefer less motion.
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .btn {
+        transition: none;
+    }
+
+    .btn:active {
+        transform: none;
+    }
+}
